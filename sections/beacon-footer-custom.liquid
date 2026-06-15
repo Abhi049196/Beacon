@@ -1,0 +1,195 @@
+<link rel="stylesheet" href="{{ 'beacon.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>{{ 'beacon.css' | asset_url | stylesheet_tag }}</noscript>
+
+<footer class="beacon-section b-footer" id="beacon-footer">
+  <div class="b-wrap">
+
+    <div class="b-footer__top">
+
+      <div class="b-footer__brand">
+        <div class="b-footer__logo">
+          {{ section.settings.brand_name | default: 'Beacon' }}<span>{{ section.settings.logo_dot | default: '.' }}</span>
+        </div>
+        {%- if section.settings.tagline != blank -%}
+          <p class="b-footer__tagline">{{ section.settings.tagline }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="b-footer__cols">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'column' -%}
+              <div class="b-footer__col" {{ block.shopify_attributes }}>
+                <p class="b-footer__col-title">{{ block.settings.title }}</p>
+                <ul>
+                  {%- if block.settings.link_1_text != blank -%}
+                    <li><a href="{{ block.settings.link_1_url }}">{{ block.settings.link_1_text }}</a></li>
+                  {%- endif -%}
+                  {%- if block.settings.link_2_text != blank -%}
+                    <li><a href="{{ block.settings.link_2_url }}">{{ block.settings.link_2_text }}</a></li>
+                  {%- endif -%}
+                  {%- if block.settings.link_3_text != blank -%}
+                    <li><a href="{{ block.settings.link_3_url }}">{{ block.settings.link_3_text }}</a></li>
+                  {%- endif -%}
+                </ul>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+    </div>
+
+    <div class="b-footer__bottom">
+      <p class="b-footer__copy">
+        {{ section.settings.copyright | default: '© 2026 Beacon. All rights reserved.' }}
+      </p>
+      <div class="b-footer__legal">
+        {%- if section.settings.privacy_text != blank -%}
+          <a href="{{ section.settings.privacy_url }}">{{ section.settings.privacy_text }}</a>
+        {%- endif -%}
+        {%- if section.settings.terms_text != blank -%}
+          <a href="{{ section.settings.terms_url }}">{{ section.settings.terms_text }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Beacon – Footer",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Brand"
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand name",
+      "default": "Beacon"
+    },
+    {
+      "type": "text",
+      "id": "logo_dot",
+      "label": "Logo accent character",
+      "default": ".",
+      "info": "Shown in orange after the brand name (e.g. a dot)"
+    },
+    {
+      "type": "textarea",
+      "id": "tagline",
+      "label": "Brand tagline",
+      "default": "Smart lighting. Crash detection. Peace of mind on every ride."
+    },
+    {
+      "type": "header",
+      "content": "Legal"
+    },
+    {
+      "type": "text",
+      "id": "copyright",
+      "label": "Copyright line",
+      "default": "© 2026 Beacon. All rights reserved."
+    },
+    {
+      "type": "text",
+      "id": "privacy_text",
+      "label": "Privacy link text",
+      "default": "Privacy Policy"
+    },
+    {
+      "type": "url",
+      "id": "privacy_url",
+      "label": "Privacy link URL"
+    },
+    {
+      "type": "text",
+      "id": "terms_text",
+      "label": "Terms link text",
+      "default": "Terms of Use"
+    },
+    {
+      "type": "url",
+      "id": "terms_url",
+      "label": "Terms link URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Footer column",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Column title",
+          "default": "Product"
+        },
+        {
+          "type": "text",
+          "id": "link_1_text",
+          "label": "Link 1 — text",
+          "default": "Features"
+        },
+        {
+          "type": "url",
+          "id": "link_1_url",
+          "label": "Link 1 — URL"
+        },
+        {
+          "type": "text",
+          "id": "link_2_text",
+          "label": "Link 2 — text",
+          "default": "Pre-order"
+        },
+        {
+          "type": "url",
+          "id": "link_2_url",
+          "label": "Link 2 — URL"
+        },
+        {
+          "type": "text",
+          "id": "link_3_text",
+          "label": "Link 3 — text",
+          "default": "FAQ"
+        },
+        {
+          "type": "url",
+          "id": "link_3_url",
+          "label": "Link 3 — URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Beacon – Footer",
+      "blocks": [
+        {
+          "type": "column",
+          "settings": {
+            "title": "Product",
+            "link_1_text": "Features",
+            "link_2_text": "Pre-order",
+            "link_3_text": "FAQ"
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "title": "Support",
+            "link_1_text": "Contact Us",
+            "link_2_text": "Shipping Info",
+            "link_3_text": "Returns"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

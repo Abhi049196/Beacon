@@ -1,0 +1,171 @@
+<link rel="stylesheet" href="{{ 'beacon.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>{{ 'beacon.css' | asset_url | stylesheet_tag }}</noscript>
+
+<section class="beacon-section b-features" id="beacon-features">
+  <div class="b-wrap">
+
+    <div class="b-features__hd">
+      {%- if section.settings.label != blank -%}
+        <p class="b-section-label b-reveal">{{ section.settings.label }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="b-section-title b-reveal d1">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subheading != blank -%}
+        <p class="b-section-sub b-reveal d2">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="b-features__grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'feature' -%}
+          <div
+            class="b-feat-card b-reveal"
+            style="transition-delay: {{ forloop.index0 | times: 0.08 | append: 's' }}"
+            {{ block.shopify_attributes }}
+          >
+            {%- if block.settings.icon != blank -%}
+              <div class="b-feat-card__icon">{{ block.settings.icon }}</div>
+            {%- endif -%}
+            <h3 class="b-feat-card__title">{{ block.settings.title }}</h3>
+            <p class="b-feat-card__desc">{{ block.settings.description }}</p>
+            {%- if block.settings.stat != blank -%}
+              <span class="b-feat-card__stat">{{ block.settings.stat }}</span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+<script>
+  (function() {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('#beacon-features .b-reveal').forEach(function(el) {
+      observer.observe(el);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Beacon – Features",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Section label",
+      "default": "Why Beacon",
+      "info": "Small orange uppercase label above the heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading",
+      "default": "Built around one idea: getting you home safe."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Section subheading",
+      "default": "Every feature exists to make you more visible, more connected, and more protected."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon (emoji)",
+          "default": "🛰",
+          "info": "Paste any emoji here — it shows in the orange icon box"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Feature title",
+          "default": "Crash Detection & SOS"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Feature description",
+          "default": "Built-in accelerometer detects a crash and sends your GPS location to emergency contacts — no button press needed."
+        },
+        {
+          "type": "text",
+          "id": "stat",
+          "label": "Stat / highlight (optional)",
+          "info": "e.g. '< 10 sec response time' — shown in orange below the description",
+          "default": "< 10 sec response"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Beacon – Features",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "🛰",
+            "title": "Crash Detection & SOS",
+            "description": "Built-in accelerometer detects a crash automatically and sends your GPS location to emergency contacts — no button press needed.",
+            "stat": "< 10 sec response"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "⚡",
+            "title": "30-Hour Battery",
+            "description": "Ride every day of the week on a single charge. USB-C means no proprietary cables — plug in and go.",
+            "stat": "30 hrs per charge"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "💡",
+            "title": "600 Lumen Output",
+            "description": "Daylight-bright front beam cuts through rain, fog, and low-light intersections. Rear at 100 lumens keeps you visible from behind.",
+            "stat": "600 lm front · 100 lm rear"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "👁",
+            "title": "270° Side Visibility",
+            "description": "Side cutouts in the housing let light escape sideways, so drivers at intersections see you before it's too late.",
+            "stat": "270° coverage"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "📱",
+            "title": "iPhone & Android",
+            "description": "Pairs via Bluetooth in seconds. Manage emergency contacts, set light modes, and check battery from the Beacon app.",
+            "stat": "iOS & Android"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

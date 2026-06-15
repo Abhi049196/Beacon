@@ -1,0 +1,172 @@
+{
+  "sections": {
+    "beacon_hero": {
+      "type": "beacon-hero",
+      "blocks": {
+        "badge_1": {
+          "type": "badge",
+          "settings": {
+            "icon": "⚡",
+            "stat": "30 hrs",
+            "label": "Battery life"
+          }
+        },
+        "badge_2": {
+          "type": "badge",
+          "settings": {
+            "icon": "💡",
+            "stat": "600 lm",
+            "label": "Front brightness"
+          }
+        },
+        "badge_3": {
+          "type": "badge",
+          "settings": {
+            "icon": "📡",
+            "stat": "270°",
+            "label": "Visibility"
+          }
+        }
+      },
+      "block_order": ["badge_1", "badge_2", "badge_3"],
+      "settings": {
+        "eyebrow": "Introducing",
+        "heading": "Beacon.",
+        "subheading": "The smart bike light that calls for help when you can't. Crash detection. GPS alerts. 30 hours of light.",
+        "original_price": "$129",
+        "cta_text": "Pre-order for $99",
+        "cta_url": "#beacon-pricing"
+      }
+    },
+    "beacon_features": {
+      "type": "beacon-features",
+      "blocks": {
+        "feat_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "🛰",
+            "title": "Crash Detection & SOS",
+            "description": "Built-in accelerometer detects a crash automatically and sends your GPS location to emergency contacts — no button press needed.",
+            "stat": "< 10 sec response"
+          }
+        },
+        "feat_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "⚡",
+            "title": "30-Hour Battery",
+            "description": "Ride every day of the week on a single charge. USB-C means no proprietary cables — just plug in and go.",
+            "stat": "30 hrs per charge"
+          }
+        },
+        "feat_3": {
+          "type": "feature",
+          "settings": {
+            "icon": "💡",
+            "title": "600 Lumen Output",
+            "description": "Daylight-bright front beam cuts through rain, fog, and low-light intersections. Rear at 100 lumens keeps you visible from behind.",
+            "stat": "600 lm front · 100 lm rear"
+          }
+        },
+        "feat_4": {
+          "type": "feature",
+          "settings": {
+            "icon": "👁",
+            "title": "270° Side Visibility",
+            "description": "Side cutouts in the housing let light escape sideways, so drivers at intersections see you before it's too late.",
+            "stat": "270° coverage"
+          }
+        },
+        "feat_5": {
+          "type": "feature",
+          "settings": {
+            "icon": "📱",
+            "title": "iPhone & Android",
+            "description": "Pairs via Bluetooth in seconds. Manage emergency contacts, set light modes, and check battery from the Beacon app.",
+            "stat": "iOS & Android"
+          }
+        }
+      },
+      "block_order": ["feat_1", "feat_2", "feat_3", "feat_4", "feat_5"],
+      "settings": {
+        "label": "Why Beacon",
+        "heading": "Built around one idea: getting you home safe.",
+        "subheading": "Every feature exists to make you more visible, more connected, and more protected."
+      }
+    },
+    "beacon_lifestyle": {
+      "type": "beacon-lifestyle",
+      "settings": {
+        "label": "In the wild",
+        "heading": "Built for the ride.\nReady for the worst.",
+        "body": "Whether you're commuting through city traffic or grinding early-morning mountain roads, Beacon is there — watching, lighting, and ready to call for help the moment you can't.",
+        "cta_text": "Pre-order Beacon",
+        "cta_url": "#beacon-pricing"
+      }
+    },
+    "beacon_pricing": {
+      "type": "beacon-pricing",
+      "blocks": {
+        "spec_1": { "type": "spec", "settings": { "text": "30-hour battery, USB-C charging" } },
+        "spec_2": { "type": "spec", "settings": { "text": "600 lm front · 100 lm rear light" } },
+        "spec_3": { "type": "spec", "settings": { "text": "Crash detection + GPS SOS alerts" } },
+        "spec_4": { "type": "spec", "settings": { "text": "270° side visibility" } },
+        "spec_5": { "type": "spec", "settings": { "text": "Pairs with iPhone & Android" } },
+        "spec_6": { "type": "spec", "settings": { "text": "Matte Black · Ivory · Signal Orange" } }
+      },
+      "block_order": ["spec_1", "spec_2", "spec_3", "spec_4", "spec_5", "spec_6"],
+      "settings": {
+        "label": "Pre-order",
+        "heading": "Get Beacon before it launches.",
+        "body": "Lock in the launch price today. We'll ship in April 2026. Full refund if you change your mind before shipment.",
+        "badge_text": "Launch offer",
+        "sale_price": "$99",
+        "original_price": "$129",
+        "price_note": "Free shipping · Ships April 2026",
+        "show_colors": true,
+        "cta_text": "Pre-order — $99",
+        "cta_url": "#",
+        "sub_note": "Free refund before shipment · Secure checkout"
+      }
+    },
+    "beacon_footer": {
+      "type": "beacon-footer-custom",
+      "blocks": {
+        "col_1": {
+          "type": "column",
+          "settings": {
+            "title": "Product",
+            "link_1_text": "Features",
+            "link_2_text": "Pre-order",
+            "link_3_text": "FAQ"
+          }
+        },
+        "col_2": {
+          "type": "column",
+          "settings": {
+            "title": "Support",
+            "link_1_text": "Contact Us",
+            "link_2_text": "Shipping Info",
+            "link_3_text": "Returns"
+          }
+        }
+      },
+      "block_order": ["col_1", "col_2"],
+      "settings": {
+        "brand_name": "Beacon",
+        "logo_dot": ".",
+        "tagline": "Smart lighting. Crash detection. Peace of mind on every ride.",
+        "copyright": "© 2026 Beacon. All rights reserved.",
+        "privacy_text": "Privacy Policy",
+        "terms_text": "Terms of Use"
+      }
+    }
+  },
+  "order": [
+    "beacon_hero",
+    "beacon_features",
+    "beacon_lifestyle",
+    "beacon_pricing",
+    "beacon_footer"
+  ]
+}
