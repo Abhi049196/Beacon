@@ -1,7 +1,7 @@
 # Beacon — Product Launch Page
 
-**Assignment submission by:** [Your Name]  
-**Dev Store Preview URL:** [Add your Shopify preview link here]  
+**Assignment submission by:** Abhishek Kumar
+**Dev Store Preview URL:** https://beacon-launch-dev.myshopify.com/
 **Theme files:** This repo / attached zip
 
 ---
